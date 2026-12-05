@@ -4,7 +4,7 @@
  * brief rules:
  *  - spaces get ignored.
  *  - multiple periods in one sequence (e.g., 1.23.45.67) return TKN_ERROR on the second period. Count starts from scratch afterward.
- *  - identifiers must start with a character in the English alphabet. After the first character numbers and underscores are counted.
+ *  - identifiers must start with a character in the English alphabet. After the first character, numbers and underscores are counted.
  *  - something I most likely forgot.
  */
 #include "lexer.h"
@@ -70,11 +70,10 @@ static int analyzeDigitSequence(const Lexer *lexer,double *value) {
 }
 
 Token lexerGetNextToken(Lexer *lexer) {
-    int noWhitespacesRemaining = 0;
-    while (noWhitespacesRemaining == 0) {
+    while (1) {
         char lexerch = lexer->input_string[lexer->index];
         if (lexerch == ' ' || lexerch == '\t' || lexerch == '\n') lexer->index += 1;
-        else noWhitespacesRemaining = 1;
+        else break;
     }
 
     const char letter = lexer->input_string[lexer->index];

@@ -2,29 +2,34 @@
 #include <stdio.h>
 #include "mathlib.h"
 
-#define cnst_e 2.7182818284590
-#define cnst_pi 3.1415926535898
+// saved universal constants
+static const double c_e = 2.71828182845904523536;
+static const double c_pi = 3.14159265358979323846;
+static const double c_sqrt2 = 1.41421356237309504880;
 
+// settings
 static int degMode = 0;    // 0=degrees, 1=radians.
 static int calcMode = 0;   // 0=normal, 1=science, 3=engineering.
 static int cmplxMode = 0;  // 0=cartesian, 1=polar coords.
+static int precision = 6;  // how many digits of precision
 
-double my_abs(const double x) {
+// functions
+double abs(const double x) {
     if (x > 0) return x;
     if (x < 0) return -x;
     if (x == 0) return 0;
     return -1;
 }
 
-double my_factorial(const int n) {
+double factorial(const int n) {
     double sum = 1;
-    for (double i = 1; i <= n; i++) {
+    for (int i = 1; i <= n; i++) {
         sum *= i;
     }
     return sum;
 }
 
-double my_pow(const double base, const int exp) {
+double pow(const double base, const int exp) {
     if (exp == 0) return 1;
     if (exp == 1) return base;
     if (exp > 1) {
@@ -37,7 +42,7 @@ double my_pow(const double base, const int exp) {
     return -1;
 }
 
-double my_sqrt(const double x) {
+double sqrt(const double x) {
     if (x < 0) return -1;
     if (x == 0) return 0;
     double epsilon = 0.000001;
@@ -51,12 +56,12 @@ double my_sqrt(const double x) {
     }
 }
 
-double my_sin(const double x) {
+double sin(const double x) {
     double currentTerm = x;
     double newTerm;
 
     for (int i = 3; i <= 15; i++) {
-        newTerm = currentTerm * my_pow(x,2)/(i * (i - 1));
+        newTerm = currentTerm * pow(x,2)/(i * (i - 1));
     }
     return newTerm;
 }
