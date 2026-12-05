@@ -124,7 +124,6 @@ void printTree(const Node *tree) {
         default:
             printf("<unknown node>");
             break;
-
     }
 }
 

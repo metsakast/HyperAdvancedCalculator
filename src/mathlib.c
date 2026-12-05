@@ -2,6 +2,9 @@
 #include <stdio.h>
 #include "mathlib.h"
 
+#define cnst_e 2.7182818284590
+#define cnst_pi 3.1415926535898
+
 static int degMode = 0;    // 0=degrees, 1=radians.
 static int calcMode = 0;   // 0=normal, 1=science, 3=engineering.
 static int cmplxMode = 0;  // 0=cartesian, 1=polar coords.
